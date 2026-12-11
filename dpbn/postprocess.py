@@ -1,4 +1,4 @@
-"""Post-processing of a noisy table (Equation (pp) of the revised manuscript):
+"""Post-processing of a noisy table :
 
     T~ = argmin_x (1-gamma)||T' - x||_1 + gamma ||T' - x||_2^2   s.t.  sum x = N, x >= 0.
 
