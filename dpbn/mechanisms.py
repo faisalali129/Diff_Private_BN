@@ -1,6 +1,6 @@
 """Noise mechanisms for releasing one contingency table (histogram query).
 
-Adjacency (experiment E5 in the revision) -- state it once and keep it consistent:
+
 
 * ``substitution`` (bounded DP, N public): changing one record moves one unit of count
   from one cell to another, so the L1 sensitivity of the table is 2 and the L2 sensitivity
