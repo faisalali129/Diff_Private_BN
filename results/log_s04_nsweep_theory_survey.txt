@@ -1,0 +1,21 @@
+  E6 N sweep 18/364  0s
+  E6 N sweep 36/364  0s
+  E6 N sweep 54/364  0s
+  E6 N sweep 72/364  0s
+  E6 N sweep 90/364  0s
+  E6 N sweep 108/364  0s
+  E6 N sweep 126/364  1s
+  E6 N sweep 144/364  1s
+  E6 N sweep 162/364  1s
+  E6 N sweep 180/364  1s
+  E6 N sweep 198/364  1s
+  E6 N sweep 216/364  1s
+  E6 N sweep 234/364  1s
+  E6 N sweep 252/364  1s
+  E6 N sweep 270/364  1s
+  E6 N sweep 288/364  2s
+  E6 N sweep 306/364  2s
+  E6 N sweep 324/364  2s
+  E6 N sweep 342/364  2s
+  E6 N sweep 360/364  2s
+done

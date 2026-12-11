@@ -1,0 +1,19 @@
+\begin{tabular}{llrrrr}
+\toprule
+ID & Hypothesis & Table ($s\times r\times c$) & df & CMI (nats) & min.\ cell prob.\\\midrule
+H0-1 & Mileage $\perp$ Airbag & $1\times4\times2$ & 3 & 0.0000 & 4.3e-02\\
+H0-2 & Age $\perp$ Mileage & $1\times3\times4$ & 6 & 0.0000 & 2.0e-02\\
+H0-3 & AntiTheft $\perp$ OtherCar $\mid$ SocioEcon & $4\times2\times2$ & 4 & 0.0000 & 1.2e-04\\
+H0-4 & MakeModel $\perp$ Mileage & $1\times5\times4$ & 12 & 0.0000 & 2.0e-04\\
+H0-5 & OtherCar $\perp$ RuggedAuto $\mid$ SocioEcon & $4\times2\times3$ & 8 & 0.0000 & 1.1e-04\\
+H0-6 & Age $\perp$ Mileage $\mid$ Cushioning & $4\times3\times4$ & 24 & 0.0000 & 3.2e-03\\
+H1-1 & AntiTheft -- Theft & $1\times2\times2$ & 1 & 0.0002 & 5.2e-04\\
+H1-2 & SocioEcon -- GoodStudent $\mid$ Age & $3\times4\times2$ & 9 & 0.0114 & 4.4e-04\\
+H1-3 & Age -- DrivingSkill & $1\times3\times3$ & 4 & 0.0277 & 2.3e-02\\
+H1-4 & SocioEcon -- OtherCar & $1\times4\times2$ & 3 & 0.0723 & 3.0e-03\\
+H1-5 & Airbag -- Cushioning & $1\times2\times4$ & 3 & 0.1193 & 7.0e-02\\
+H1-6 & Age -- SeniorTrain & $1\times3\times2$ & 2 & 0.2252 & 2.3e-02\\
+H1-7 & SocioEcon -- HomeBase & $1\times4\times4$ & 9 & 0.4081 & 1.1e-03\\
+H1-8 & DrivingSkill -- DrivQuality $\mid$ RiskAversion & $4\times3\times3$ & 16 & 0.7405 & 1.6e-04\\
+\bottomrule
+\end{tabular}

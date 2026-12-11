@@ -1,0 +1,42 @@
+  E1/E2 type I 9/180  1s
+  E1/E2 type I 18/180  3s
+  E1/E2 type I 27/180  4s
+  E1/E2 type I 36/180  6s
+  E1/E2 type I 45/180  7s
+  E1/E2 type I 54/180  9s
+  E1/E2 type I 63/180  11s
+  E1/E2 type I 72/180  14s
+  E1/E2 type I 81/180  17s
+  E1/E2 type I 90/180  20s
+  E1/E2 type I 99/180  21s
+  E1/E2 type I 108/180  22s
+  E1/E2 type I 117/180  25s
+  E1/E2 type I 126/180  28s
+  E1/E2 type I 135/180  33s
+  E1/E2 type I 144/180  37s
+  E1/E2 type I 153/180  41s
+  E1/E2 type I 162/180  49s
+  E1/E2 type I 171/180  59s
+  E1/E2 type I 180/180  66s
+  E2 reversal 5/108  0s
+  E2 reversal 10/108  0s
+  E2 reversal 15/108  0s
+  E2 reversal 20/108  0s
+  E2 reversal 25/108  0s
+  E2 reversal 30/108  0s
+  E2 reversal 35/108  0s
+  E2 reversal 40/108  0s
+  E2 reversal 45/108  0s
+  E2 reversal 50/108  0s
+  E2 reversal 55/108  0s
+  E2 reversal 60/108  0s
+  E2 reversal 65/108  0s
+  E2 reversal 70/108  0s
+  E2 reversal 75/108  0s
+  E2 reversal 80/108  0s
+  E2 reversal 85/108  0s
+  E2 reversal 90/108  0s
+  E2 reversal 95/108  0s
+  E2 reversal 100/108  0s
+  E2 reversal 105/108  0s
+done

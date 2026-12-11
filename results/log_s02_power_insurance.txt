@@ -1,0 +1,21 @@
+  E3 power 12/240  0s
+  E3 power 24/240  1s
+  E3 power 36/240  1s
+  E3 power 48/240  2s
+  E3 power 60/240  5s
+  E3 power 72/240  6s
+  E3 power 84/240  7s
+  E3 power 96/240  7s
+  E3 power 108/240  8s
+  E3 power 120/240  9s
+  E3 power 132/240  10s
+  E3 power 144/240  11s
+  E3 power 156/240  12s
+  E3 power 168/240  13s
+  E3 power 180/240  13s
+  E3 power 192/240  14s
+  E3 power 204/240  16s
+  E3 power 216/240  18s
+  E3 power 228/240  23s
+  E3 power 240/240  27s
+done

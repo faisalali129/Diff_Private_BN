@@ -1,0 +1,143 @@
+%% ---------------------------------------------------------------------------
+%% Experiments with known ground truth (E1-E8, E10). Generated 29 Oct 2026 from
+%% experiments/results/*.csv (see experiments/README.md and results/SUMMARY.md).
+%% \input{} from revised_manuscript.tex; paths are relative to the Revision folder.
+%% ---------------------------------------------------------------------------
+\subsection{\add{Experiments with Known Ground Truth: Insurance and Survey Networks}}\label{sec:groundtruth}
+\begin{addblock}
+\paragraph{Networks and hypotheses.} We use two discrete BNs whose CPTs are published, so every conditional independence is known from d-separation. The first is the survey network of Figure~\ref{fig:bn}~\cite{scutari2021}. The second is the Insurance network of Binder et al.~\cite{binder1997}, a standard benchmark for structure learning with 27 variables (2--5 states each) and 52 arcs. Both are taken from the bnlearn repository. For each network we test two kinds of hypothesis:
+\begin{itemize}
+\item DAG-implied nulls $X\perp Y\mid S$ (Table~\ref{tab:hyp-ins}). For the survey network these are the four nulls proposed in Section~\ref{sec:setup}. For Insurance, six nulls span tables from 8 to 48 cells, including two with a non-trivial conditioning set.
+\item Real arcs, tested marginally or given the other parents of the child. Their effect sizes, measured as conditional mutual information (CMI), range from $2\times10^{-4}$ to $0.74$ nats.
+\end{itemize}
+For each hypothesis we compute the exact population table $P(S,X,Y)$ by variable elimination. In every trial the table is drawn as $T\sim\mathrm{Multinomial}(N,P)$, which is distributed exactly as tabulating $N$ forward-sampled records. Hence $H_0$ or $H_1$ is known to hold.
+
+Insurance has many rare categories. Its conditional tables have smallest expected-cell probabilities of order $10^{-4}$, so the rule of five can only be met for $N\gtrsim5\times10^4$. We therefore use $N\in\{10^3,5\times10^3,10^4,5\times10^4,10^5\}$ for Insurance and $N\in\{250,500,10^3,5\times10^3,10^4\}$ for the survey network.
+
+\paragraph{Mechanism and tests.} Unless stated otherwise we use the following settings:
+\begin{itemize}
+\item substitution adjacency, with $N$ public and the Laplace scale $b=2/\epsilon$ (Section~\ref{sec:dp});
+\item Euclidean post-processing ($\gamma=1$);
+\item $\alpha=0.05$ and the rule of five with abstention (Algorithm~\ref{alg:noisymle});
+\item $m=200$ Monte Carlo replicates in Algorithm~\ref{alg:mc};
+\item $\epsilon\in\{0.01,0.03,0.1,0.3,1,3\}$ per released table, and 1000 trials per setting (500 for power).
+\end{itemize}
+All code, seeds and raw outputs are in the supplementary \texttt{experiments} folder.
+\end{addblock}
+
+\begin{table}[t]
+\caption{\add{Hypotheses tested on the Insurance network. $s$ is the number of configurations of the conditioning set. ``min.\ cell prob.'' is the smallest expected-cell probability under the independence fit, which determines when the rule of five can be met.}}\label{tab:hyp-ins}
+\small\resizebox{\linewidth}{!}{\input{experiments/tables/hypotheses_insurance.tex}}
+\end{table}
+
+\begin{addblock}
+\paragraph{RQ1: calibration (E1, E2).} Figure~\ref{fig:typeI-ins} reports the Type~I error over 180 Insurance settings (6 nulls $\times$ 5 sample sizes $\times$ 6 budgets).
+\begin{itemize}
+\item \emph{Naive test.} The rejection rate under true independence has median 0.97 at $\epsilon=0.01$, 0.76 at $\epsilon=0.1$ and 0.28 at $\epsilon=0.3$. It reaches the nominal level only at $\epsilon\ge1$. On the sparse conditional tables it stays far above $\alpha$ even with $N=10^5$ records (0.66 for H0-3 at $\epsilon=0.1$).
+\item \emph{MC test.} The rejection rate lies between 0.000 and 0.084, with median 0.049. In 10 of the 180 settings the Wilson interval lies entirely above 0.05 (largest value 0.084). All ten involve the sparse tables H0-3 to H0-5, where the plug-in null $\hat p$ is least accurate. This is consistent with Algorithm~\ref{alg:mc} being an approximate parametric bootstrap.
+\item \emph{Survey network.} The four DAG-implied nulls give the same picture. The MC test stays between 0.000 and 0.077, while the naive test reaches 0.97--1.00.
+\end{itemize}
+Figure~\ref{fig:reversal-sur} repeats the fixed-table analysis of the submitted Figures~\ref{fig:fpr22}--\ref{fig:fpr43} for the DAG-implied null $O\perp R\mid E$. Across fixed survey tables with $N=1000$, the naive decision-reversal rate at $\epsilon=0.3$ ranges from 0.08 to 0.65. This confirms that a single fixed table is not a reliable estimate of the Type~I error.
+\end{addblock}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{experiments/figs/typeI_insurance.pdf}
+\caption{\add{Insurance network, DAG-implied nulls: Type~I error of the naive test (orange) and the noise-aware MC test (blue) versus the per-table budget $\epsilon$. Darker colours indicate larger $N$. Dotted line: $\alpha=0.05$. 1000 trials per point.}}
+\label{fig:typeI-ins}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{experiments/figs/reversal_hist_survey.pdf}
+\caption{\add{Regenerated version of the submitted Figures~\ref{fig:fpr22}--\ref{fig:fpr43} for the DAG-implied null $O\perp R\mid E$ (survey network, one fixed table, $N=1000$, 1000 releases per panel). Orange: releases in which the naive test rejects.}}
+\label{fig:reversal-sur}
+\end{figure}
+
+\begin{addblock}
+\paragraph{RQ2: power (E3).} Figure~\ref{fig:power-ins} and Table~\ref{tab:power-ins} report the power of the MC test on eight Insurance arcs.
+\begin{itemize}
+\item With $N=10^3$ and $\epsilon=0.1$, power ranges from 0.03 to 0.99. It exceeds 0.9 only for two dense, strong arcs (CMI 0.12 and 0.23). The two strongest arcs reach only 0.38 and 0.63, because their tables contain rare categories.
+\item With $N=10^5$, every arc is detected with power 1.00 at $\epsilon=1$. The exception at smaller budgets is the weakest arc (AntiTheft--Theft, CMI $2\times10^{-4}$), which needs $\epsilon\ge0.3$.
+\item At $N=10^3$, power can \emph{decrease} as $\epsilon$ grows (H1-4, H1-7). This is not a property of the noise. With little noise, sparse cells stay below five expected counts and the test abstains. The non-private test on the same tables abstains in the same way (dotted lines in Figure~\ref{fig:power-ins}).
+\item The survey arcs behave the same way. The weak arcs S--E and O--T (CMI $\approx10^{-3}$) reach a power of 0.97--0.99 only with $N=10^4$ and $\epsilon\ge0.3$.
+\end{itemize}
+\end{addblock}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{experiments/figs/power_insurance.pdf}
+\caption{\add{Insurance network: power of the MC test on real arcs, ordered by effect size (CMI). Dotted lines: the non-private $G^2$ test on the same tables. 500 trials per point.}}
+\label{fig:power-ins}
+\end{figure}
+
+\begin{table}[t]
+\caption{\add{Insurance network: power of the MC test at three sample sizes, and the non-private test averaged over $\epsilon$.}}\label{tab:power-ins}
+\small\resizebox{\linewidth}{!}{\input{experiments/tables/power_insurance.tex}}
+\end{table}
+
+\begin{addblock}
+\paragraph{Robustness (E4, E5, E8).} The robustness checks use two nulls and two arcs per network at $N\in\{10^3,5\times10^3\}$ (Figure~\ref{fig:variants-ins}).
+\begin{itemize}
+\item \emph{Post-processing.} $\gamma=0.9$ and $\gamma=1$ give the same rejection rates within Monte Carlo error. The conclusions therefore do not depend on the post-processing choice.
+\item \emph{Adjacency.} The adjacency convention leaves the MC test's level unchanged. It does change power: mean power on the arcs is 0.80 under substitution adjacency ($b=2/\epsilon$), against 0.89 for the submitted setting ($b=1/\epsilon$ with true $N$). The difference is the factor of two in sensitivity. The submitted budgets therefore correspond to $2\epsilon$ under substitution adjacency.
+\item \emph{Mechanism.} The two-sided geometric mechanism is indistinguishable from Laplace. The analytic Gaussian mechanism at $\delta=10^{-6}$ has lower power at small $\epsilon$ (mean 0.73 against 0.81 on Insurance).
+\end{itemize}
+\end{addblock}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{experiments/figs/variants_insurance.pdf}
+\caption{\add{Insurance network, $N=1000$: post-processing $\gamma$ (E4), adjacency convention (E5) and mechanism (E8). Solid lines: MC test. Dashed lines: naive test.}}
+\label{fig:variants-ins}
+\end{figure}
+
+\begin{addblock}
+\paragraph{RQ3: theory (E6).} We swept $N$ from 250 to 25{,}000 and $\epsilon$ over 13 log-spaced values in $[0.01,10]$, with 2000 trials each and no rule of five. Proposition~\ref{prop:inflation} extends to non-uniform margins and to a stratified table projected as a whole: replace $W_{ij}^2/(rc)$ by $W_{ij}^2/M$, where $M$ is the total number of cells, and sum over strata with $N_s=N\,P(s)$.
+\begin{itemize}
+\item \emph{Mean inflation.} Where the noise is small relative to the smallest cell, this generalised prediction matches the simulated inflation of $E[\Gt]$ (Figure~\ref{fig:theory-ins}a). On Insurance the ratio of simulated to predicted inflation has median 1.05 (range 0.96--1.29, 56 settings). On the survey network the median is 1.03 (range 0.93--1.25, 38 settings).
+\item \emph{Budget rule.} The budget rule of Corollary~\ref{cor:eps} with $\kappa=0.1$ (using the general formula for the noise term) predicts the smallest $\epsilon$ at which the naive test's Type~I error falls to 0.10. The ratio of empirical to predicted $\epsilon$ has median 0.83 on Insurance and 0.89 on the survey network; one grid step is a factor of 1.78.
+\item \emph{Where the rule fails.} On the sparse Insurance tables, cells are truncated at zero and the prediction is conservative by a factor of 3--4.
+\end{itemize}
+\end{addblock}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{experiments/figs/theory_insurance.pdf}
+\caption{\add{Insurance network. (a) Simulated versus predicted inflation of the noisy statistic, for settings where the first-order expansion applies (noise s.d.\ below 0.3 of the smallest expected cell). (b) Naive Type~I error against $\epsilon\sqrt{\bar n}$, for all $N$.}}
+\label{fig:theory-ins}
+\end{figure}
+
+\begin{addblock}
+\paragraph{RQ4: structure recovery (E7).} We forward-sample data sets from each network and learn the skeleton with PC-stable (with $\alpha=0.05$). We compare three settings:
+\begin{itemize}
+\item the non-private data;
+\item privately released tables with the naive test;
+\item the same released tables with the MC test ($m=100$).
+\end{itemize}
+In the table-release model the publisher releases, before learning, every table the learner might need: all 2-way tables, and all $(2+l)$-way tables for $l\le$ the maximum conditioning-set size. For Insurance this is $K=3276$ tables at order~1 and $K=20{,}826$ at order~2; for the survey network it is $K=50$ at order~2. The total budget $\epsilon_{\mathrm{tot}}$ is split across tables by basic composition, either uniformly or proportionally to $\sqrt{\text{cells}_k}$. The second split is the allocation suggested in Section~\ref{sec:guidance}, since it equalises $\kappa$ in Corollary~\ref{cor:eps}. Results are averaged over 3 (Insurance) or 5 (survey) independent data sets.
+
+Figure~\ref{fig:pc-ins} and Table~\ref{tab:pc-ins} show five findings for Insurance:
+\begin{enumerate}
+\item \emph{The naive test destroys precision.} With $N=10^5$ and PC up to order~2, the naive test's edge precision is 0.15--0.24 for $10\le\epsilon_{\mathrm{tot}}\le10^4$. The skeleton is mostly spurious edges. The MC test keeps precision at 0.95--1.00 at those budgets.
+\item \emph{The budget needed for recall is very large.} The MC test's recall is 0.19--0.22 at $\epsilon_{\mathrm{tot}}=10^2$, 0.56--0.60 at $10^3$, and 0.74--0.81 at $10^4$. Only at $\epsilon_{\mathrm{tot}}=10^5$, i.e.\ about 5 per table, does it match non-private PC (F1 0.94 against 0.95).
+\item \emph{This is the cost of releasing every table a learner might need.} Since $K$ grows as $\binom{27}{l+2}$, conditioning sets of size 3 would require all 80{,}730 five-way tables.
+\item \emph{Allocation by $\sqrt{\text{cells}}$ helps only marginally.} It improves F1 at $\epsilon_{\mathrm{tot}}\in\{10^3,10^4\}$ by 0.02--0.03 for the MC test.
+\item \emph{The rule of five is harmful on sparse networks.} It lowers the F1 of non-private PC on Insurance from 0.95 to 0.52 ($N=10^5$, order~2), because tests on rare categories abstain and abstention removes edges. With pcalg's heuristic (abstain only if $N<10\,\mathrm{df}$), non-private PC reaches F1 0.95. We therefore recommend that heuristic for structure learning.
+\end{enumerate}
+The survey network ($K=50$) shows the same precision--recall trade-off at far smaller budgets. At $N=10^4$ the MC test reaches F1 0.95--0.96 at $\epsilon_{\mathrm{tot}}=30$ with precision 1.00, while the naive test has precision 0.36--0.40 for $\epsilon_{\mathrm{tot}}\le1$.
+\end{addblock}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{experiments/figs/pc_insurance_pcalg.pdf}
+\caption{\add{Insurance network: PC-stable skeleton recovery from privately released tables versus the total budget, with pcalg's sample-size heuristic. Orange: naive test. Blue: MC test. Dashed lines: uniform allocation. Solid lines: allocation $\propto\sqrt{\text{cells}}$. Dotted line: non-private PC on the same data. Mean $\pm$ s.d.\ over 3 data sets.}}
+\label{fig:pc-ins}
+\end{figure}
+
+\begin{table}[t]
+\caption{\add{Insurance network: skeleton recovery (mean $\pm$ s.d.\ over 3 data sets) with allocation $\propto\sqrt{\text{cells}}$ and pcalg's heuristic. SHD is the skeleton Hamming distance.}}\label{tab:pc-ins}
+\small\resizebox{!}{0.62\textheight}{\input{experiments/tables/pc_insurance_pcalg.tex}}
+\end{table}
+
+\actionnote{Still open: (1) Priv-PC~\cite{wang2020privpc} and CURATE~\cite{bhattacharjee2024curate} baselines at the same total budget (E9); these are curator-side and pay per test, so they are not limited by $K$, which is exactly the comparison reviewers will ask for. (2) CPDAG orientation metrics. (3) Decide whether to keep the rule of five in Algorithms~\ref{alg:g2}--\ref{alg:noisymle} given its effect on PC (finding 5 above), and update the abstract and conclusion with the numbers of this section.}

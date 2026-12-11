@@ -1,0 +1,10 @@
+insurance s01_typeI 68s
+insurance s02_power 28s
+insurance s03_variants 107s
+insurance s04_nsweep_theory 6s
+survey s01_typeI 31s
+survey s02_power 7s
+survey s03_variants 68s
+survey s04_nsweep_theory 3s
+survey s05 5s
+insurance s05 1893s
