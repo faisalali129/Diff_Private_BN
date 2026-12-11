@@ -1,6 +1,6 @@
 """Discrete Bayesian networks: BIF parsing, exact marginals, forward sampling, d-separation.
 
-Self-contained (NumPy only) so the experiments do not depend on pgmpy/bnlearn at run time.
+
 The .bif files in ../data are the bnlearn repository versions of the networks
 (Insurance: Binder et al. 1997, 27 nodes, 52 arcs; Survey: Scutari & Denis 2021, 6 nodes).
 """
