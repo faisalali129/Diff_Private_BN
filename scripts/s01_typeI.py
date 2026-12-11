@@ -1,6 +1,5 @@
 """E1 + E2: Type I error of the naive and noise-aware MC tests under DAG-implied nulls,
-with tables redrawn from the network in every trial (known ground truth), plus the
-fixed-table decision-reversal rate that the submitted paper actually measured.
+with tables redrawn from the network in every trial (known ground truth).
 
 Output: results/typeI_<network>.csv, results/reversal_<network>.csv (+ .npz of noisy G^2
 samples for the reversal histograms).
