@@ -7,8 +7,6 @@ releases all marginal tables of order 2..max_order+2 (see dpbn/pc.py), with the 
 budget split uniformly or proportionally to sqrt(cells) (Corollary 1 allocation).  PC is
 then run with (a) the naive test and (b) the noise-aware MC test on the same release.
 
-Not included (remaining part of E7/E9): Priv-PC and CURATE baselines, CPDAG orientation.
-
 Output: results/pc_<network>.csv
 """
 import math
