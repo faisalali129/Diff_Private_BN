@@ -67,9 +67,3 @@ python3 -m pytest -q tests    # 14 unit tests (projection optimality, d-separati
 Every setting has its own deterministic seed (`common.job_seed`), so results do not depend on
 how jobs are scheduled. The base seed is 20261029 (`--seed`).
 
-## Not done here (still needed for the paper)
-
-* **E9 baselines.** Priv-PC (Wang et al. 2020) and CURATE (Bhattacharjee & Tandon 2024) at the same total ε are not implemented. Run their reference code against `s05_pc_structure.py`'s data seeds.
-* **E7 orientation.** Only skeleton metrics are reported (precision, recall, F1, skeleton SHD). CPDAG orientation is not done.
-* **Pilot numbers.** The numbers in the manuscript that came from the pilot (Section 6.4, Fig. 7–8) should be replaced by these results. The fixed-table survey figures (Figs. 2–4) can be replaced by `figs/reversal_hist_survey.pdf` (DAG-implied null).
-* **Higher-order tables.** Max order > 2 for Insurance means releasing all 5-way tables (C(27,5) = 80,730). Under basic composition that is hopeless, which is a finding in itself (see `results/SUMMARY.md`).
